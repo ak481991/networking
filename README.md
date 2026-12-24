@@ -35,7 +35,7 @@ Collapsed question-and-answer pages that work as a self-test: each answer opens 
 | `eap-tls-ise.html` | EAP-TLS end to end at frame level: the three-party model, EAPOL/EAP/RADIUS header anatomy, a message-flow ladder diagram, the TLS 1.2 handshake message by message, fragmentation mechanics, key derivation, ISE-side certificate validation, authorisation and CoA, TLS 1.3 (RFC 9190) differences, failure signatures, and a lab demo runbook |
 | `asa-reference.html` | Cisco ASA basics through advanced: platforms and architecture, the packet-flow order of operations as a diagram, interfaces and security levels, ACLs, NAT (all three sections), routing, MPF and inspection, connections and xlates, failover, clustering, site-to-site and remote-access VPN, multiple context mode, transparent mode, AAA, syslog IDs, ASP drop reasons, a troubleshooting workflow, and ASA vs FTD |
 | `asa-nat.html` | Every ASA NAT type in depth against one lab topology: rule evaluation order, dynamic PAT, dynamic NAT, static NAT, static PAT, identity NAT and exemption, twice/policy NAT, hairpin and U-turn, DNS doctoring, NAT with VPN, PAT scaling, IPv6 NAT, troubleshooting, and a symptom-to-fix table. Includes packet transformation tables and three diagrams |
-| `topology-catalogue.html` | Reference topologies drawn and compared side by side: small site (flat and collapsed core), three-tier campus, routed access with an overlay, data-centre spine-leaf and multi-pod/multi-site, service insertion patterns, WAN hub-and-spoke and dual hub, regional hubs and full mesh, SD-WAN hybrid overlay and multi-region fabric, internet edge patterns, branch resilience tiers, wireless architectures, cloud connectivity, out-of-band management, and a selection guide for choosing between them |
+| `topology-catalogue.html` | Reference topologies compared pattern by pattern, each with its design parameters, what it does and does not solve, and the common error: small site (flat and collapsed core), three-tier campus, routed access with an overlay, data-centre spine-leaf and multi-pod/multi-site, service insertion patterns, WAN hub-and-spoke and dual hub, regional hubs and full mesh, SD-WAN hybrid overlay and multi-region fabric, internet edge patterns, branch resilience tiers, wireless architectures, cloud connectivity, out-of-band management, and a selection guide for choosing between them |
 | `hld-lld-by-role.html` | What belongs in a high-level and low-level design, organised by device role: access, distribution and core, WAN and internet edge routers, SD-WAN overlay, data-centre fabric and servers, APs and controllers, ISE, firewalls and security zoning, remote-access VPN, load balancers, endpoints (desktop, mobile, IoT and OT), network services and out-of-band, addressing and VLAN/naming schemes, routing, QoS end to end, high availability and failure domains, observability, plus **HLD and LLD document templates**, a worked example, and a design review checklist |
 
 ## Features
@@ -47,6 +47,8 @@ Every page shares the same behaviour:
 - Per-section "Reviewed" checkboxes with progress saved in the browser
 - Responsive down to phone width, and print-friendly
 - Diagrams drawn as inline SVG, themed with the rest of the page
+
+`topology-catalogue.html` and `hld-lld-by-role.html` are the two exceptions: both carry the keyword filter and the light/dark themes, but not the `/` shortcut, the review checkboxes, the print stylesheet or SVG diagrams — they are prose and tables throughout.
 
 ## Publishing as a site
 
