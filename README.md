@@ -2,10 +2,17 @@
 
 Self-contained HTML study pages for network engineers. No build step and no dependencies beyond Google Fonts — open any file in a browser.
 
-Two files put every page behind one tab bar. Both keep the open tab in the URL hash, so a link can point at a specific page.
+## Layout
 
-- **`index.html`** — the hub to use day to day, and the landing page when the repo is served with Pages. It loads each page from its own file, so edits to a page show up here with no further work, and it fetches a page only when its tab is first opened rather than all of them up front. Tabs respond to arrow keys, `Home` and `End`. Hashes are readable (`index.html#ospf`); a numeric hash from a bundle link still works and is rewritten to the slug.
-- **`cisco-network-reference.html`** — one self-contained file with the nine reference pages embedded, for carrying offline or handing to someone as a single attachment. Because the pages are embedded, editing a reference page below does **not** change this file; regenerate it when the sources change.
+The three big multi-tab pages — the ones to open day to day — live in **`bundles/`** so they are the first thing in the repo listing. Everything at the root is a single-topic source page.
+
+| Path | What it is |
+| --- | --- |
+| **`bundles/network-troubleshooting-reference.html`** | Ten troubleshooting command references behind one tab bar. Self-contained. |
+| **`bundles/cisco-network-reference.html`** | The nine root reference pages embedded in one file, for carrying offline or sending as a single attachment. Because the pages are embedded, editing a reference page does **not** change this file; regenerate it when the sources change. |
+| **`bundles/interview-questions-all.html`** | All four interview tracks in one file, 339 questions. The root `interview-*.html` pages are the editable sources. |
+| `index.html` | The hub, and the landing page when the repo is served with Pages. Loads each page from its own file, so edits show up here with no further work, and fetches a page only when its tab is first opened. Tabs respond to arrow keys, `Home` and `End`. Hashes are readable (`index.html#ospf`); a numeric hash from a bundle link still works and is rewritten to the slug. |
+| `*.html` at root | The single-topic reference and interview-track pages, listed in the tables below. |
 
 Adding a page to the hub is one entry in the `PAGES` array at the top of the script in `index.html`.
 
@@ -13,7 +20,7 @@ Adding a page to the hub is one entry in the `PAGES` array at the top of the scr
 
 Collapsed question-and-answer pages that work as a self-test: each answer opens to a short spoken response, the supporting detail, and a note on what the question is actually probing. Filter by keyword or by depth (Core / Deep / Expert), or reveal everything at once.
 
-`interview-questions-all.html` bundles all four tracks into one self-contained file with tabs (press <kbd>1</kbd>-<kbd>4</kbd> to switch) - 339 questions, no external files needed. The individual pages below are the editable sources.
+`bundles/interview-questions-all.html` bundles all four tracks into one self-contained file with tabs (press <kbd>1</kbd>-<kbd>4</kbd> to switch) - 339 questions, no external files needed. The individual pages below are the editable sources.
 
 | File | Questions | Covers |
 | --- | --- | --- |
@@ -26,7 +33,7 @@ Collapsed question-and-answer pages that work as a self-test: each answer opens 
 
 | File | Covers |
 | --- | --- |
-| `network-troubleshooting-reference.html` | Ten troubleshooting command references behind one tab bar: Catalyst SD-WAN (OMP, BFD, TLOC, AAR/SLA, policy, packet-trace, admin-tech), SD-Access (underlay, LISP control plane, VXLAN data plane, host onboarding, SGT policy, border, fabric wireless, Catalyst Center), Nexus VXLAN EVPN (NVE/VTEP state, MP-BGP EVPN route types, L2/L3 VNI, symmetric IRB, BUM replication), NX-OS fundamentals through advanced vPC, switching (STP, guards, port-channel, DHCP/ARP security stack), routing (EIGRP, OSPF, BGP), Catalyst 9800 WLC, AireOS WLC, Aruba AOS 8, and capture/conditional-debug/file-transfer. Each section ends in triage playbooks |
+| `bundles/network-troubleshooting-reference.html` | Ten troubleshooting command references behind one tab bar: Catalyst SD-WAN (OMP, BFD, TLOC, AAR/SLA, policy, packet-trace, admin-tech), SD-Access (underlay, LISP control plane, VXLAN data plane, host onboarding, SGT policy, border, fabric wireless, Catalyst Center), Nexus VXLAN EVPN (NVE/VTEP state, MP-BGP EVPN route types, L2/L3 VNI, symmetric IRB, BUM replication), NX-OS fundamentals through advanced vPC, switching (STP, guards, port-channel, DHCP/ARP security stack), routing (EIGRP, OSPF, BGP), Catalyst 9800 WLC, AireOS WLC, Aruba AOS 8, and capture/conditional-debug/file-transfer. Each section ends in triage playbooks |
 | `packet-capture.html` | Packet capture across every platform family: where each tool taps the packet path, IOS-XE Embedded Packet Capture with filters and ACLs, Catalyst 9000 punt behaviour and limits, classic IOS and 6500/4500 tooling, SPAN/RSPAN/ERSPAN with the ERSPAN byte layout, punt/inject and FED counters, `debug platform condition`, QFP packet-trace with fia-trace, Catalyst 9800 and over-the-air capture, Nexus Ethanalyzer, SPAN-to-CPU and ELAM, NX-OS drop counters and CoPP, tcpdump/tshark and BPF, a "why the capture is empty" diagnostic, **ten worked incident scenarios**, and a 153-row searchable command reference |
 | `wlc-reference.html` | Wireless LAN Controllers end to end: split-MAC architecture, CAPWAP, AP modes and the AP join process, switch configuration for local mode and FlexConnect, the 9800 tag model, client join flow for every security type, the 4-way handshake, roaming and mobility, RF fundamentals (RSSI, noise, SNR), channels and interference, RRM, security, troubleshooting tools, plus **ten worked incident scenarios** |
 | `qos-reference.html` | QoS end to end: the ToS byte at bit level, DSCP/PHB and the RFC 4594 12-class model, classification, MQC, queuing and LLQ, WRED and ECN, policing and shaping with the token-bucket maths, hierarchical QoS, campus switch QoS and microbursts, WAN/MPLS tunnelling modes, wireless, design guidance, reading `show policy-map interface`, plus **ten worked incident scenarios** |
